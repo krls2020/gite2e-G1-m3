@@ -31,9 +31,9 @@ zerops:
   - setup: worker
     build:
       base: ubuntu/nodejs@22
-      buildCommands:
-        - 'mkdir -p .zcp/stage-placeholder && printf ''%s\n'' ''<!doctype html><meta charset="utf-8"><title>Not built yet</title><p>This stage shows a placeholder. Its setup "worker" does not build the part yet: write its build there and deploy again.</p>'' > .zcp/stage-placeholder/index.html'
-      deployFiles: .zcp/stage-placeholder/~
+      deployFiles:
+        - package.json
+        - worker.js
     run:
       base: ubuntu/nodejs@22
-      start: zsc noop --silent
+      start: node worker.js
