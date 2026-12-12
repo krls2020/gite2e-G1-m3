@@ -1,5 +1,12 @@
 {
   "version": 1,
   "previewPortBase": 4000,
-  "servers": []
+  "servers": [
+    {
+      "name": "worker",
+      "command": "node worker.js",
+      "cwd": ".",
+      "service": "workerpool"
+    }
+  ]
 }
