@@ -6,7 +6,7 @@
       "name": "worker",
       "command": "node worker.js",
       "cwd": ".",
-      "service": "workerpool"
+      "service": "apppool"
     }
   ]
 }
